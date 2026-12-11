@@ -51,7 +51,7 @@ Theo lộ trình môn học, nội dung công việc Tuần 1 tập trung vào c
 
 ### 4.1. Sơ đồ kiến trúc (Architecture Diagram)
 
-![Sơ đồ kiến trúc hệ thống HPC Mini Cluster với OpenMPI trên AWS EC2 và EFS](assets/so_do_kien_truc_hpc_mpi.png)
+![Sơ đồ kiến trúc hệ thống HPC Mini Cluster với OpenMPI trên AWS EC2 và EFS](assets/so-do-kien-truc.png)
 
 ### 4.2. Quy hoạch mạng & Bảo mật (VPC, Subnet, Security Groups)
 
@@ -144,12 +144,10 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 | Ngày | Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
 | :--- | :--- | :--- | :--- | :--- | :-: |
 | `10/12/2026` | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `3.0h` |
-| `10/12/2026` | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, xuất hình ảnh sơ đồ kiến trúc hệ thống (`assets/so_do_kien_truc_hpc_mpi.png`). | Sơ đồ kiến trúc & quy hoạch IP/SG. | `2.0h` |
+| `10/12/2026` | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, hoàn thiện hình ảnh sơ đồ kiến trúc hệ thống (`assets/so-do-kien-truc.png`). | Sơ đồ kiến trúc & quy hoạch IP/SG. | `2.0h` |
 | `10/12/2026` | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, EFS `hpc-efs`, S3 `hpc-mpi-460769032798-us-east-1-an`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `2.5h` |
 | `11/12/2026` | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `1.0h` |
 | **Tổng cộng** | | | *(Đạt yêu cầu ≥ 8.0 giờ/tuần)* | | **`8.5h`** |
-
----
 
 ---
 
