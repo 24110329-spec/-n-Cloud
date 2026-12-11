@@ -10,14 +10,13 @@
 
 ---
 
-## 1. Thông tin nhóm thực hiện
+## 1. Thông tin sinh viên thực hiện (Nhóm 1 thành viên)
 
-| STT | Họ và tên | MSSV | Vai trò phụ trách | Số giờ Tuần 1 |
-| :-: | :--- | :--- | :--- | :-: |
-| 1 | `[Cần điền: Họ và tên SV1]` | `24110329` | `[Cần điền: Thiết kế kiến trúc, VPC/EC2/EFS, MPI]` | `[>= 8h]` |
-| 2 | `[Cần điền: Họ và tên SV2 (nếu có)]` | `[MSSV2]` | `[Cần điền: S3/CloudWatch, Tagging, Tài liệu & Diagram]` | `[>= 8h]` |
+| Họ và tên | MSSV | Vai trò phụ trách | Số giờ Tuần 1 |
+| :--- | :--- | :--- | :-: |
+| `[Cần điền: Họ và tên]` | `24110329` | Thực hiện toàn bộ: Thiết kế kiến trúc, hạ tầng AWS (VPC/EC2/EFS/S3/CloudWatch), MPI & Báo cáo | `[>= 8h]` |
 
-> **Lưu ý:** Nếu nhóm chỉ có 1 sinh viên, xóa dòng SV2 trước khi nộp. Mỗi sinh viên cần đảm bảo tối thiểu **8 giờ/tuần**.
+> **Lưu ý:** Yêu cầu tối thiểu **8 giờ/tuần**.
 
 ---
 
@@ -47,13 +46,13 @@ Theo lộ trình môn học, nội dung công việc Tuần 1 tập trung vào c
 
 ### 3.2. Bảng đối chiếu ràng buộc AWS Learner Lab & Yêu cầu đề tài
 
-| Ràng buộc | Yêu cầu quy định | Phương án tuân thủ của nhóm |
+| Ràng buộc | Yêu cầu quy định | Phương án tuân thủ |
 | :--- | :--- | :--- |
 | **Region** | Chỉ dùng `us-east-1` hoặc `us-west-2` | Cố định triển khai tại `us-east-1` (N. Virginia). |
 | **IAM** | Chỉ dùng `LabRole` / `LabInstanceProfile`, không tạo IAM user/role | Sử dụng `LabInstanceProfile` có sẵn trong tài khoản Learner Lab. |
 | **Kích thước & số lượng EC2** | Từ `nano` đến `large`, tối đa 9 instance, tối đa 32 vCPU/region; **Đề tài yêu cầu tối đa 8 vCPU** | Dùng tối đa **4 node `c5.large`** (4 × 2 vCPU = **8 vCPU**). |
 | **Dung lượng EBS** | Tối đa 100 GB (`gp2`/`gp3`) | Mỗi node cấp 20 GB `gp3` (tối đa 4 × 20 GB = 80 GB ≤ 100 GB). |
-| **Tagging** | Bắt buộc gắn tag `Project` và `Owner` | Gắn chuẩn `Project=HPC-MPI-Cluster`, `Owner=24110329` (hoặc tên nhóm) cho mọi tài nguyên hỗ trợ tag. |
+| **Tagging** | Bắt buộc gắn tag `Project` và `Owner` | Gắn chuẩn `Project=HPC-MPI-Cluster`, `Owner=24110329` cho mọi tài nguyên hỗ trợ tag. |
 | **Quản lý chi phí** | Dừng/xóa tài nguyên sau mỗi phiên đo | Stop EC2 ngay sau mỗi phiên làm việc; chưa tạo EC2 chạy liên tục trong Tuần 1, chỉ thiết lập nền tảng mạng/S3 không tốn phí (hoặc xóa NAT/EFS nếu chưa dùng). |
 
 ### 3.3. Định hướng bài toán song song & lộ trình nghiên cứu dài hạn
@@ -134,7 +133,7 @@ flowchart TB
 
 Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 - `Project`: `HPC-MPI-Cluster`
-- `Owner`: `24110329` *(hoặc `24110329-nhom`)*
+- `Owner`: `24110329`
 - `Course`: `CloudComputing-HK1-2627`
 - `ManagedBy`: `Manual-Week1` *(sẽ cập nhật sang IaC ở Tuần 3 nếu dùng CloudFormation/Terraform)*
 
@@ -182,17 +181,15 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 ## 6. Nhật ký làm việc Tuần 1 (Weekly Worklog)
 
-> Yêu cầu chung: Mỗi sinh viên làm việc tối thiểu **8 giờ/tuần**, ghi rõ vai trò và số giờ thực tế.
+> Yêu cầu chung: Sinh viên làm việc tối thiểu **8 giờ/tuần**, ghi rõ vai trò và số giờ thực tế.
 
-| Ngày | Thành viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
+| Ngày | Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
 | :--- | :--- | :--- | :--- | :--- | :-: |
-| `[DD/MM/2026]` | `[SV1 - 24110329]` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[VD: 3.0h]` |
-| `[DD/MM/2026]` | `[SV1 - 24110329]` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[VD: 2.5h]` |
-| `[DD/MM/2026]` | `[SV1 - 24110329]` | Triển khai nền tảng | Thiết lập VPC, Subnet, IGW, Route Table, Security Groups, Cluster Placement Group, S3 bucket trên AWS Learner Lab (`us-east-1`), gắn tag `Project`/`Owner` và chụp minh chứng. | Hạ tầng nền tảng trên AWS + ảnh minh chứng. | `[VD: 2.5h]` |
-| `[DD/MM/2026]` | `[SV1 - 24110329]` | Báo cáo & Git | Khởi tạo repository GitHub, hoàn thiện báo cáo tiến độ Tuần 1 và worklog. | File `bao_cao_tien_do_tuan_1.md` trên Git. | `[VD: 1.0h]` |
-| **Tổng cộng SV1** | | | *(Cần đảm bảo ≥ 8.0 giờ)* | | **`[Cần điền tổng giờ]`** |
-
-*(Nếu có SV2, bổ sung thêm các dòng nhật ký tương ứng cho SV2 và dòng Tổng cộng SV2 ≥ 8.0 giờ).*
+| `[DD/MM/2026]` | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[VD: 3.0h]` |
+| `[DD/MM/2026]` | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[VD: 2.5h]` |
+| `[DD/MM/2026]` | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnet, IGW, Route Table, Security Groups, Cluster Placement Group, S3 bucket trên AWS Learner Lab (`us-east-1`), gắn tag `Project`/`Owner` và chụp minh chứng. | Hạ tầng nền tảng trên AWS + ảnh minh chứng. | `[VD: 2.5h]` |
+| `[DD/MM/2026]` | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, hoàn thiện báo cáo tiến độ Tuần 1 và worklog. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `[VD: 1.0h]` |
+| **Tổng cộng** | | | *(Cần đảm bảo ≥ 8.0 giờ)* | | **`[Cần điền tổng giờ]`** |
 
 ---
 
