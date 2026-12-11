@@ -135,8 +135,6 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 ## 6. Nhật ký làm việc Tuần 1 (Weekly Worklog)
 
-> Yêu cầu chung: Sinh viên làm việc tối thiểu **8 giờ/tuần**, ghi rõ vai trò và số giờ thực tế.
-
 | Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
  | :--- | :--- | :--- | :--- | :-: |
 | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `3.0h` |
