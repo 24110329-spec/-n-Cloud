@@ -14,7 +14,7 @@
 
 | Họ và tên | MSSV | Vai trò phụ trách | Số giờ Tuần 1 |
 | :--- | :--- | :--- | :-: |
-| `[Cần điền: Họ và tên]` | `24110329` | Thực hiện toàn bộ: Thiết kế kiến trúc, hạ tầng AWS (VPC/EC2/EFS/S3/CloudWatch), MPI & Báo cáo | `[>= 8h]` |
+| `Trần Thanh Thảo` | `24110329` | Thực hiện toàn bộ: Thiết kế kiến trúc, hạ tầng AWS (VPC/EC2/EFS/S3/CloudWatch), MPI & Báo cáo | `[>= 8h]` |
 
 > **Lưu ý:** Yêu cầu tối thiểu **8 giờ/tuần**.
 
