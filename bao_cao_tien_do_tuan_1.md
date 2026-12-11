@@ -145,37 +145,59 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 ### 5.1. Checklist thiết lập nền tảng Tuần 1
 
-- [ ] **Kiểm tra tài khoản AWS Learner Lab & Region:** Đăng nhập AWS Console, chọn Region `us-east-1`, xác minh vai trò `LabRole` / `LabInstanceProfile` hoạt động bình thường.
-- [ ] **Khởi tạo VPC & Subnet:** Tạo `hpc-mpi-vpc` (`10.0.0.0/16`), bật DNS hostnames, tạo `hpc-public-subnet-1a` (`10.0.1.0/24`), gắn `hpc-igw` và cấu hình `hpc-public-rt`.
-- [ ] **Cấu hình Security Groups:** Tạo `hpc-nodes-sg` (SSH 22 + All Traffic từ chính SG) và `hpc-efs-sg` (NFS 2049 từ `hpc-nodes-sg`).
-- [ ] **Tạo Cluster Placement Group:** Tạo `hpc-cluster-pg` (strategy: `cluster`).
-- [ ] **Tạo S3 Bucket nền tảng:** Tạo bucket lưu trữ script/kết quả (ví dụ `hpc-mpi-artifacts-24110329-<suffix>`), bật Block Public Access, gắn tag `Project` và `Owner`.
-- [ ] **Kiểm tra Tagging & Chi phí:** Xác minh toàn bộ tài nguyên đã gắn đủ tag `Project` và `Owner`; kiểm tra AWS Billing/Learner Lab budget không phát sinh chi phí chạy ngầm cuối Tuần 1.
+- [x] **Kiểm tra tài khoản AWS Learner Lab & Region:** Đăng nhập AWS Console (Account ID `460769032798`), chọn Region `us-east-1`, chạy `aws sts get-caller-identity; date` trên CloudShell và kiểm tra `LabRole`.
+- [x] **Khởi tạo VPC & Subnet:** Tạo VPC `vpc-055b6c11093398860` qua Create VPC flow (cùng các subnet tại `us-east-1a` `subnet-079e7a91c7d93f9ef` và `us-east-1b` `subnet-0ca9ca9a25a712e1f`).
+- [x] **Cấu hình Security Groups:** Tạo `hpc-node-sg` (`sg-095f924e49449806a`, SSH TCP 22) và `hpc-efs-sg` (`sg-0e1fe0ce32d3894f8`, NFS TCP 2049).
+- [x] **Khởi tạo EFS & Kiểm thử mount:** Tạo `hpc-efs` (`fs-0e4810091ecea9c1d`) với 2 Mount Target trạng thái `Available`; dùng máy tạm `hpc-test` (`t3.micro`, `i-020dd8fb77ac5ece9`) kiểm tra mount vào `/shared`, ghi/đọc `test.txt` (`EFS OK`), sau đó **Terminate** máy tạm để tránh tốn phí.
+- [ ] **Tạo Cluster Placement Group & S3 Bucket (nếu chưa tạo):** Tạo `hpc-cluster-pg` (strategy: `cluster`) và S3 bucket lưu script/kết quả, gắn đủ tag `Project`/`Owner`.
 
-### 5.2. Bảng ghi nhận tài nguyên đã tạo trên AWS Learner Lab
+### 5.2. Bảng ghi nhận tài nguyên thực tế trên AWS Learner Lab (`Account: 460769032798`, `us-east-1`)
 
-| Loại tài nguyên | Tên / Tag `Name` | Resource ID / ARN thực tế | Region | Trạng thái cuối Tuần 1 |
+| Loại tài nguyên | Tên / Tag `Name` | Resource ID thực tế | Region / AZ | Trạng thái ghi nhận (10/12/2026) |
 | :--- | :--- | :--- | :--- | :--- |
-| VPC | `hpc-mpi-vpc` | `[Cần điền: vpc-...]` | `us-east-1` | `[Chưa tạo / Đã tạo]` |
-| Subnet | `hpc-public-subnet-1a` | `[Cần điền: subnet-...]` | `us-east-1` | `[Chưa tạo / Đã tạo]` |
-| Security Group (Nodes) | `hpc-nodes-sg` | `[Cần điền: sg-...]` | `us-east-1` | `[Chưa tạo / Đã tạo]` |
-| Security Group (EFS) | `hpc-efs-sg` | `[Cần điền: sg-...]` | `us-east-1` | `[Chưa tạo / Đã tạo]` |
-| Placement Group | `hpc-cluster-pg` | `[Cần điền: pg-...]` | `us-east-1` | `[Chưa tạo / Đã tạo]` |
-| S3 Bucket | `hpc-mpi-artifacts-...` | `[Cần điền: tên bucket thật]` | `us-east-1` | `[Chưa tạo / Đã tạo]` |
-| IAM Instance Profile | `LabInstanceProfile` | `LabInstanceProfile` (có sẵn) | Global | `[Đã kiểm tra]` |
+| VPC | VPC (Create VPC flow) | `vpc-055b6c11093398860` | `us-east-1` | Đã tạo |
+| Subnet (AZ a) | Subnet 1 | `subnet-079e7a91c7d93f9ef` | `us-east-1a` | Đã tạo |
+| Subnet (AZ b) | Subnet 2 | `subnet-0ca9ca9a25a712e1f` | `us-east-1b` | Đã tạo |
+| Security Group (Nodes) | `hpc-node-sg` | `sg-095f924e49449806a` | `us-east-1` | Đã tạo (SSH 22) |
+| Security Group (EFS) | `hpc-efs-sg` | `sg-0e1fe0ce32d3894f8` | `us-east-1` | Đã tạo (NFS 2049) |
+| EFS File System | `hpc-efs` | `fs-0e4810091ecea9c1d` | `us-east-1` (Regional) | Available (6.00 KiB) |
+| EFS Mount Target 1 | — | `fsmt-0e1c32fc2fdc7b729` (`10.0.13.255`) | `us-east-1a` | Available |
+| EFS Mount Target 2 | — | `fsmt-09e2c8dcd72091c8f` (`10.0.26.60`) | `us-east-1b` | Available |
+| EC2 Test Instance | `hpc-test` (`t3.micro`) | `i-020dd8fb77ac5ece9` | `us-east-1` | Đã Terminate sau khi test EFS |
+| IAM Role | `LabRole` | `LabRole` (7 policies) | Global | Đã kiểm tra |
+| Placement Group | `hpc-cluster-pg` | `[Cần điền nếu đã tạo]` | `us-east-1` | `[Bổ sung khi tạo EC2 cluster]` |
+| S3 Bucket | `hpc-mpi-artifacts-...` | `[Cần điền nếu đã tạo]` | `us-east-1` | `[Bổ sung]` |
 
-### 5.3. Minh chứng (Screenshots Console / CLI)
+### 5.3. Minh chứng (Screenshots Console / CLI — Ngày 10/12/2026)
 
-*Yêu cầu môn học: ảnh chụp màn hình cần hiển thị rõ **Account ID**, **Region**, và **thời gian thực hiện**.*
+*Toàn bộ ảnh chụp hiển thị rõ **Account ID (`4607-6903-2798`)**, **Region (`us-east-1`)**, và **thời gian thực hiện (`Thu Dec 10 2026`)**.*
 
-1. **Minh chứng 1 — AWS Learner Lab Console & IAM `LabRole`:**  
-   `[Chèn ảnh: evidence/week1/01_learner_lab_iam_role.png]`
-2. **Minh chứng 2 — VPC, Subnet, Internet Gateway & Route Table:**  
-   `[Chèn ảnh: evidence/week1/02_vpc_subnet_setup.png]`
-3. **Minh chứng 3 — Security Groups & Cluster Placement Group:**  
-   `[Chèn ảnh: evidence/week1/03_sg_placement_group.png]`
-4. **Minh chứng 4 — S3 Bucket & Tagging (`Project`, `Owner`):**  
-   `[Chèn ảnh: evidence/week1/04_s3_and_tags.png]`
+1. **Minh chứng 1 — Kiểm tra danh tính IAM (`aws sts get-caller-identity; date`) trong CloudShell (`11:50:49 UTC`):**  
+   ![CloudShell Identity](evidence/week1/Screenshot%202026-12-10%20185641/K%E1%BA%BFt%20qu%E1%BA%A3%20l%E1%BB%87nh%20trong%20CloudShel.png)
+
+2. **Minh chứng 2 — Kiểm tra quyền `LabRole` trong IAM Console:**  
+   ![IAM LabRole](evidence/week1/Screenshot%202026-12-10%20185641/LabRole.png)
+
+3. **Minh chứng 3 — Tạo VPC thành công (`Create a VPC flow`):**  
+   ![VPC Created](evidence/week1/Screenshot%202026-12-10%20185641/Resource%20map%20c%E1%BB%A7a%20VPC.png)
+
+4. **Minh chứng 4 — Security Group cho cluster nodes (`hpc-node-sg` — `sg-095f924e49449806a`):**  
+   ![Inbound rules hpc-node-sg](evidence/week1/Screenshot%202026-12-10%20185641/Inbound%20rules%20c%E1%BB%A7a%20hpc-node-sg.png)
+
+5. **Minh chứng 5 — Security Group cho EFS (`hpc-efs-sg` — `sg-0e1fe0ce32d3894f8`):**  
+   ![Inbound rules hpc-efs-sg](evidence/week1/Screenshot%202026-12-10%20185641/Inbound%20rules%20c%E1%BB%A7a%20hpc-efs-sg.png)
+
+6. **Minh chứng 6 — Tạo Amazon EFS `hpc-efs` (`fs-0e4810091ecea9c1d`) trạng thái Available:**  
+   ![EFS Created](evidence/week1/Screenshot%202026-12-10%20185641/Screenshot%202026-12-10%20201324.png)
+
+7. **Minh chứng 7 — EFS Mount Targets ở trạng thái `Available` tại `us-east-1a` & `us-east-1b`:**  
+   ![EFS Mount Targets Available](evidence/week1/Screenshot%202026-12-10%20185641/EFS%20v%C3%A0%20mount%20target%20%E1%BB%9F%20tr%E1%BA%A1ng%20th%C3%A1i%20Available.png)
+
+8. **Minh chứng 8 — Kiểm thử mount EFS vào `/shared` trên EC2 (`Thu Dec 10 14:05:29 UTC 2026`):**  
+   ![EFS Mounted at /shared](evidence/week1/Screenshot%202026-12-10%20185641/EFS%20%C4%91%C3%A3%20mount%20v%C3%A0o%20shared.png)
+
+9. **Minh chứng 9 — Đã Terminate máy tạm `hpc-test` (`i-020dd8fb77ac5ece9`) sau khi kiểm thử:**  
+   ![EC2 Terminated](evidence/week1/Screenshot%202026-12-10%20185641/M%C3%A1y%20t%E1%BA%A1m%20%E1%BB%9F%20tr%E1%BA%A1ng%20th%C3%A1i%20Terminated.png)
 
 ---
 
@@ -185,10 +207,10 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 | Ngày | Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
 | :--- | :--- | :--- | :--- | :--- | :-: |
-| `[DD/MM/2026]` | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[VD: 3.0h]` |
-| `[DD/MM/2026]` | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[VD: 2.5h]` |
-| `[DD/MM/2026]` | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnet, IGW, Route Table, Security Groups, Cluster Placement Group, S3 bucket trên AWS Learner Lab (`us-east-1`), gắn tag `Project`/`Owner` và chụp minh chứng. | Hạ tầng nền tảng trên AWS + ảnh minh chứng. | `[VD: 2.5h]` |
-| `[DD/MM/2026]` | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, hoàn thiện báo cáo tiến độ Tuần 1 và worklog. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `[VD: 1.0h]` |
+| `10/12/2026` | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[VD: 3.0h]` |
+| `10/12/2026` | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[VD: 2.0h]` |
+| `10/12/2026` | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, tạo EFS `hpc-efs`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `[VD: 2.5h]` |
+| `11/12/2026` | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `[VD: 1.0h]` |
 | **Tổng cộng** | | | *(Cần đảm bảo ≥ 8.0 giờ)* | | **`[Cần điền tổng giờ]`** |
 
 ---
