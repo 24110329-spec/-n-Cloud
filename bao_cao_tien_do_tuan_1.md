@@ -135,7 +135,6 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 - `Project`: `HPC-MPI-Cluster`
 - `Owner`: `24110329`
 - `Course`: `CloudComputing-HK1-2627`
-- `ManagedBy`: `Manual-Week1` *(sẽ cập nhật sang IaC ở Tuần 3 nếu dùng CloudFormation/Terraform)*
 
 ---
 
