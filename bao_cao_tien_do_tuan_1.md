@@ -74,8 +74,6 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 ## 5. Thiết lập nền tảng Tuần 1 (Foundation Setup) & Minh chứng
 
-> **Hướng dẫn cập nhật trước khi nộp:** Sinh viên thực hiện các bước bên dưới trên AWS Learner Lab (`us-east-1`), đánh dấu trạng thái thực tế (`[x]`), điền tên/ID tài nguyên thật và chèn ảnh chụp màn hình vào thư mục `evidence/week1/` (ảnh chụp bắt buộc thấy rõ **AWS Account ID**, **Region**, và **Thời gian** trên góc màn hình hoặc terminal).
-
 ### 5.1. Checklist thiết lập nền tảng Tuần 1
 
 - [x] **Kiểm tra tài khoản AWS Learner Lab & Region:** Đăng nhập AWS Console (Account ID `460769032798`), chọn Region `us-east-1`, chạy `aws sts get-caller-identity; date` trên CloudShell và kiểm tra `LabRole`.
@@ -139,13 +137,13 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 > Yêu cầu chung: Sinh viên làm việc tối thiểu **8 giờ/tuần**, ghi rõ vai trò và số giờ thực tế.
 
-| Ngày | Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
-| :--- | :--- | :--- | :--- | :--- | :-: |
-| `10/12/2026` | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `3.0h` |
-| `10/12/2026` | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, hoàn thiện hình ảnh sơ đồ kiến trúc hệ thống (`assets/so-do-kien-truc.png`). | Sơ đồ kiến trúc & quy hoạch IP/SG. | `2.0h` |
-| `10/12/2026` | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, EFS `hpc-efs`, S3 `hpc-mpi-460769032798-us-east-1-an`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `2.5h` |
-| `11/12/2026` | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `1.0h` |
-| **Tổng cộng** | | | *(Đạt yêu cầu ≥ 8.0 giờ/tuần)* | | **`8.5h`** |
+| Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
+ | :--- | :--- | :--- | :--- | :-: |
+| `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `3.0h` |
+| `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, hoàn thiện hình ảnh sơ đồ kiến trúc hệ thống (`assets/so-do-kien-truc.png`). | Sơ đồ kiến trúc & quy hoạch IP/SG. | `2.0h` |
+| `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, EFS `hpc-efs`, S3 `hpc-mpi-460769032798-us-east-1-an`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `2.5h` |
+| `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `1.0h` |
+| **Tổng cộng** | | | ** | | **`8.5h`** |
 
 ---
 
