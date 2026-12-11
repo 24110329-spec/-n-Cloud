@@ -14,8 +14,6 @@
 | `Trần Thanh Thảo` | `24110329` | Thực hiện toàn bộ: Thiết kế kiến trúc, hạ tầng AWS (VPC/EC2/EFS/S3/CloudWatch), MPI & Báo cáo | `8.5h` |
 
 ## 2. Mục tiêu Tuần 1 (Theo kế hoạch 4 tuần)
-
-Theo lộ trình môn học, nội dung công việc Tuần 1 tập trung vào các đầu việc sau:
 1. Nghiên cứu các dịch vụ AWS cần dùng cho cụm HPC mini (`EC2`, `EFS`, `VPC`, `Cluster Placement Group`, `IAM LabRole`, `S3`, `CloudWatch`) và các ràng buộc của môi trường **AWS Learner Lab**.
 2. Thiết kế kiến trúc cụm HPC mini (3–4 EC2 `c5.large` dùng chung EFS, tổng tối đa 8 vCPU) và vẽ sơ đồ kiến trúc.
 3. Thiết lập hạ tầng nền tảng (Foundation): VPC, Subnet, Internet Gateway, Route Table, Security Groups, Cluster Placement Group, S3 bucket, kiểm tra quyền `LabRole` / `LabInstanceProfile`.
