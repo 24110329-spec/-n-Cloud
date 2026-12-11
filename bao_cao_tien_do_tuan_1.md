@@ -3,22 +3,15 @@
 **Môn học:** Điện toán Đám mây (Cloud Computing) — Đợt 2, HK1 2026–2027  
 **Giảng viên hướng dẫn (GVHD):** Huỳnh Xuân Phụng  
 **Nhóm chuyên đề:** Networking & Compute  
-**Đề tài (Phase 1):** A High-Performance Computing Cluster (HPC mini) with MPI on EC2 and EFS  
-**Định hướng đề tài lớn:** An on-demand HPC platform for scientific research  
+**Đề tài:** A High-Performance Computing Cluster (HPC mini) with MPI on EC2 and EFS  
 **Repository GitHub:** <https://github.com/24110329-spec/-n-Cloud>  
 **Tuần báo cáo:** Tuần 1 / 4 (Giai đoạn: Nghiên cứu dịch vụ, Thiết kế kiến trúc, Vẽ sơ đồ, Thiết lập nền tảng & Gắn Tag)
-
 ---
-
 ## 1. Thông tin sinh viên thực hiện (Nhóm 1 thành viên)
 
 | Họ và tên | MSSV | Vai trò phụ trách | Số giờ Tuần 1 |
 | :--- | :--- | :--- | :-: |
 | `Trần Thanh Thảo` | `24110329` | Thực hiện toàn bộ: Thiết kế kiến trúc, hạ tầng AWS (VPC/EC2/EFS/S3/CloudWatch), MPI & Báo cáo | `[>= 8h]` |
-
-> **Lưu ý:** Yêu cầu tối thiểu **8 giờ/tuần**.
-
----
 
 ## 2. Mục tiêu Tuần 1 (Theo kế hoạch 4 tuần)
 
@@ -54,21 +47,6 @@ Theo lộ trình môn học, nội dung công việc Tuần 1 tập trung vào c
 | **Dung lượng EBS** | Tối đa 100 GB (`gp2`/`gp3`) | Mỗi node cấp 20 GB `gp3` (tối đa 4 × 20 GB = 80 GB ≤ 100 GB). |
 | **Tagging** | Bắt buộc gắn tag `Project` và `Owner` | Gắn chuẩn `Project=HPC-MPI-Cluster`, `Owner=24110329` cho mọi tài nguyên hỗ trợ tag. |
 | **Quản lý chi phí** | Dừng/xóa tài nguyên sau mỗi phiên đo | Stop EC2 ngay sau mỗi phiên làm việc; chưa tạo EC2 chạy liên tục trong Tuần 1, chỉ thiết lập nền tảng mạng/S3 không tốn phí (hoặc xóa NAT/EFS nếu chưa dùng). |
-
-### 3.3. Định hướng bài toán song song & lộ trình nghiên cứu dài hạn
-
-- **Bài toán thử nghiệm (Tuần 2–4):**
-  1. Tính gần đúng số $\pi$ (Monte Carlo hoặc tích phân số bằng MPI).
-  2. Nhân ma trận phân tán (`Matrix Multiplication`).
-  3. Bài toán mô phỏng (ví dụ: truyền nhiệt 1D/2D hoặc mô phỏng Monte Carlo).
-- **Chỉ số đánh giá:** Thời gian thực thi $T_p$ theo số lượng process/node $p$, hệ số tăng tốc $S(p) = \frac{T_1}{T_p}$ và hiệu suất song song $E(p) = \frac{S(p)}{p}$.
-- **Liên kết đề tài lớn (Phase 2, Phase 3 & Nghiên cứu):**
-  - *Phase 2:* Mở rộng thành cụm có bộ lập lịch **Slurm** và tự động cấp phát node.
-  - *Phase 3:* So sánh hiệu năng và chi phí với dịch vụ **AWS Batch** trên các bài toán thực tế.
-  - *Hướng nghiên cứu:* Kiểm chứng **Định luật Amdahl** (Strong Scaling — kích thước bài toán cố định) và **Định luật Gustafson** (Weak Scaling — kích thước bài toán tăng theo số node) trên hạ tầng đám mây AWS.
-
----
-
 ## 4. Thiết kế kiến trúc & Sơ đồ hệ thống
 
 ### 4.1. Sơ đồ kiến trúc (Architecture Diagram)
@@ -206,10 +184,10 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
  Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
 | :--- | :--- | :--- | :--- | :-: |
- | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[VD: 3.0h]` |
- | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[VD: 2.0h]` |
- | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, tạo EFS `hpc-efs`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `[VD: 2.5h]` |
- | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `[VD: 1.0h]` |
+ | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[ 3.0h]` |
+ | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[ 2.0h]` |
+ | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, tạo EFS `hpc-efs`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `[ 2.5h]` |
+ | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `[1.0h]` |
 | **Tổng cộng** | | | ** | | **`8h`** |
 
 ---
