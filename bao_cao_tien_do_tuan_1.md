@@ -151,19 +151,9 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 ---
 
-## 7. Minh bạch sử dụng AI (AI Usage Declaration)
-
-Tuân thủ quy định môn học về sử dụng công cụ AI/LLM:
-- **Các nội dung có sự hỗ trợ của AI:**
-  - Tham khảo cấu trúc chuẩn của cụm HPC dùng OpenMPI trên AWS EC2 + EFS + Cluster Placement Group.
-  - Hỗ trợ soạn thảo cấu trúc báo cáo tiến độ Tuần 1 (`bao_cao_tien_do_tuan_1.md`) và vẽ hình ảnh sơ đồ kiến trúc (`assets/so_do_kien_truc_hpc_mpi.png`) dựa trên thông số hạ tầng thực tế.
-- **Phần sinh viên tự thực hiện và kiểm chứng:**
-  - Trực tiếp đăng nhập, cấu hình, gắn tag và kiểm tra toàn bộ tài nguyên nền tảng trên AWS Learner Lab (`us-east-1`).
-  - Tự đọc hiểu kiến trúc VPC, cơ chế hoạt động của Security Group (Self-referencing rule cho OpenMPI, NFS port 2049 cho EFS), Placement Group và sẵn sàng giải trình chi tiết khi vấn đáp.
-
 ---
 
-## 8. Kế hoạch Tuần 2 (Core Implementation & Component Testing)
+## 7. Kế hoạch Tuần 2 (Core Implementation & Component Testing)
 
 1. Khởi tạo **Amazon EFS** và Mount Target trong `hpc-public-subnet-1a` với `hpc-efs-sg`.
 2. Khởi chạy **3–4 EC2 `c5.large`** (1 Master + 2–3 Workers) trong `hpc-cluster-pg`, gắn `hpc-nodes-sg` và `LabInstanceProfile`.
