@@ -204,13 +204,13 @@ Tất cả tài nguyên tạo trong dự án áp dụng bộ tag thống nhất:
 
 > Yêu cầu chung: Sinh viên làm việc tối thiểu **8 giờ/tuần**, ghi rõ vai trò và số giờ thực tế.
 
-| Ngày | Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
-| :--- | :--- | :--- | :--- | :--- | :-: |
-| `10/12/2026` | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[VD: 3.0h]` |
-| `10/12/2026` | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[VD: 2.0h]` |
-| `10/12/2026` | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, tạo EFS `hpc-efs`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `[VD: 2.5h]` |
-| `11/12/2026` | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `[VD: 1.0h]` |
-| **Tổng cộng** | | | *(Cần đảm bảo ≥ 8.0 giờ)* | | **`[Cần điền tổng giờ]`** |
+ Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
+| :--- | :--- | :--- | :--- | :-: |
+ | `24110329` | Nghiên cứu & Thiết kế | Đọc yêu cầu đề tài HPC mini, nghiên cứu giới hạn AWS Learner Lab (`c5.large`, EFS, Placement Group, `LabRole`), định hướng bài toán MPI và lộ trình Phase 2–3. | Bảng đặc tả dịch vụ & giới hạn hạ tầng. | `[VD: 3.0h]` |
+ | `24110329` | Thiết kế kiến trúc | Thiết kế topology mạng VPC, phân tách Security Group cho MPI & NFS, vẽ sơ đồ kiến trúc hệ thống. | Sơ đồ kiến trúc Mermaid & quy hoạch IP/SG. | `[VD: 2.0h]` |
+ | `24110329` | Triển khai nền tảng | Thiết lập VPC, Subnets, `hpc-node-sg`, `hpc-efs-sg`, tạo EFS `hpc-efs`, kiểm tra `LabRole`, test mount `/shared` bằng `hpc-test` rồi terminate máy tạm trên AWS Learner Lab (`us-east-1`). | Hạ tầng nền tảng trên AWS + 9 ảnh minh chứng. | `[VD: 2.5h]` |
+ | `24110329` | Báo cáo & Git | Khởi tạo repository GitHub, tạo cấu trúc `evidence`, chèn minh chứng và hoàn thiện báo cáo tiến độ Tuần 1. | File `bao_cao_tien_do_tuan_1.md` & `evidence/` trên Git. | `[VD: 1.0h]` |
+| **Tổng cộng** | | | ** | | **`8h`** |
 
 ---
 
