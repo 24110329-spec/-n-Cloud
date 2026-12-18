@@ -36,4 +36,7 @@ if ! grep -q "$EFS_DNS" /etc/fstab; then
 fi
 
 sudo chown -R "$USER:$USER" "$SHARED_DIR"
-echo "Setup completed for EFS: $EFS_ID"
+if [[ ! -e /mnt/efs ]]; then
+  sudo ln -s "$SHARED_DIR" /mnt/efs
+fi
+echo "Setup completed for EFS: $EFS_ID (mounted at $SHARED_DIR, symlink /mnt/efs)"
