@@ -143,15 +143,7 @@ Log gốc lưu tại: [`evidence/week2/benchmark_tuan2.log`](evidence/week2/benc
    ![EC2 Stopping After Test](evidence/week2/09_ec2_4_nodes_stopping_after_test.png)
 
 ---
-
-## 6. Ghi nhận phần có AI hỗ trợ (Theo quy định môn học)
-
-- **Nội dung có hỗ trợ AI:** Hỗ trợ viết khung script [`scripts/setup-node.sh`](scripts/setup-node.sh), khung mã nguồn Python MPI [`mpi/pi_mpi.py`](mpi/pi_mpi.py) và [`mpi/matmul_mpi.py`](mpi/matmul_mpi.py), cũng như tổng hợp cấu trúc báo cáo Markdown Tuần 2.
-- **Phần tự triển khai & kiểm chứng thực tế:** Sinh viên tự thao tác toàn bộ hạ tầng trên AWS Learner Lab (`us-east-1`), xử lý lỗi SCP Placement Group, cấu hình lại Security Group & Public IP cho các worker, thiết lập SSH nội bộ + `/shared/hostfile`, trực tiếp chạy kiểm thử trên cụm 4 EC2 `c5.large` và stop tài nguyên bảo toàn ngân sách. Sinh viên nắm rõ cơ chế `Scatterv`/`Gatherv`/`Bcast`/`reduce` và các tùy chọn mount NFSv4.1 để giải trình khi vấn đáp.
-
----
-
-## 7. Nhật ký làm việc Tuần 2 (Weekly Worklog)
+## 6. Nhật ký làm việc Tuần 2 (Weekly Worklog)
 
 | Sinh viên (MSSV) | Vai trò | Công việc đã thực hiện | Kết quả / Đầu ra | Số giờ |
 | :--- | :--- | :--- | :--- | :-: |
@@ -163,7 +155,7 @@ Log gốc lưu tại: [`evidence/week2/benchmark_tuan2.log`](evidence/week2/benc
 
 ---
 
-## 8. Kế hoạch Tuần 3 (Integration, Security, Monitoring & Automation)
+## 7. Kế hoạch Tuần 3 (Integration, Security, Monitoring & Automation)
 
 1. **Rà soát & siết bảo mật:** Kiểm tra lại Inbound rule của `hpc-node-sg` (chỉ mở `All traffic` nội bộ cho chính `hpc-node-sg`, giới hạn SSH port `22`) và xác nhận `LabInstanceProfile` gắn trên cả 4 EC2.
 2. **Tích hợp giám sát CloudWatch:** Thu thập và theo dõi các metric (`CPUUtilization`, `NetworkIn`, `NetworkOut`, EFS/StatusCheck), tạo CloudWatch Dashboard và Alarm cảnh báo để phục vụ theo dõi khi chạy benchmark.
