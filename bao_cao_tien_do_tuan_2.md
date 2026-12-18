@@ -4,7 +4,7 @@
 **Giảng viên hướng dẫn (GVHD):** Huỳnh Xuân Phụng  
 **Nhóm chuyên đề:** Networking & Compute  
 **Đề tài:** A High-Performance Computing Cluster (HPC mini) with MPI on EC2 and EFS  
-**Repository GitHub:** <https://github.com/24110329-spec/-n-Cloud>  
+**Repository GitHub:** <https://github.com/24110329-spec/DoAnCloud>  
 **Tuần báo cáo:** Tuần 2 / 4 (Giai đoạn: Triển khai cốt lõi & Kiểm thử từng thành phần — Core Implementation & Component Testing)
 
 ---
