@@ -41,21 +41,6 @@
 | **4a. Kiểm thử thành phần (`df -h`, SSH, `mpirun hostname`)** | **Hoàn thành** | Kiểm chứng `df -h /shared`, ghi file `/shared/check_w3.txt` từ `hpc-head` và đọc lại từ `10.0.5.128` qua SSH; chạy `mpirun --hostfile /shared/hostfile -np 8 hostname` trả về đủ 8 tiến trình trên cả 4 node. | Xuất hiện cảnh báo nhỏ `plm:rsh: Warning: setpgid(...) failed in parent with errno=Permission denied(13)` khi chạy trong phiên EC2 Instance Connect, không ảnh hưởng kết quả thực thi nhưng nên kiểm tra thêm khi tự động hóa ở Tuần 3. |
 | **4b. Chạy thử & đo benchmark sơ bộ ($\pi$, nhân ma trận)** | **Hoàn thành** | Đã viết [`mpi/pi_mpi.py`](mpi/pi_mpi.py) và [`mpi/matmul_mpi.py`](mpi/matmul_mpi.py), chạy kiểm thử đơn lẻ (`-np 8`) và đo lặp 3 lần cho cả `p = 1, 2, 4, 8` lưu tại [`evidence/week2/benchmark_tuan2.log`](evidence/week2/benchmark_tuan2.log). | Chưa đo kịch bản `--map-by ppr:1:node` (1 rank/node tách Hyper-Threading), chưa tăng kích thước `matmul` (`2048x2048`/`4096x4096`) với `OMP_NUM_THREADS=1`, chưa vẽ đồ thị và chưa có bài toán **simulation** thứ 3 (chuyển sang Tuần 3–4). |
 | **5. Stop EC2 sau buổi thử nghiệm** | **Hoàn thành** | Toàn bộ 4 instance (`hpc-head`, `hpc-w1`, `hpc-w2`, `hpc-w3`) đã được chuyển sang trạng thái **Stopping** lúc `23:06` ngày `17/12/2026`. | Duy trì kỷ luật Stop ngay sau mỗi phiên đo ở Tuần 3 và Tuần 4. |
-
-### 3.2. Phân tích chi tiết các điểm nổi bật và vướng mắc đã xử lý
-
-1. **Vướng mắc AWS Learner Lab — Cluster Placement Group bị SCP chặn:**
-   - Khi tạo Placement Group `hpc-cluster-pg` trên EC2 Console (`20:18`, `17/12/2026`), hệ thống báo lỗi explicit deny từ Service Control Policy `arn:aws:organizations::294267953848:policy/o-k878gmo01j/service_control_policy/p-wz8j6lep` đối với hành động `ec2:CreatePlacementGroup`.
-   - **Đánh giá:** Đây là giới hạn cứng của sandbox Learner Lab (không thể tự gỡ SCP), phù hợp với điều kiện *"a cluster placement group if possible"* trong đề bài. Toàn bộ 4 node vẫn được khởi chạy chung trong một Availability Zone (`us-east-1a`) để giữ độ trễ mạng thấp.
-2. **Điều chỉnh Public IP cho Worker nodes để cài đặt gói phần mềm:**
-   - Ở lần khởi chạy đầu tiên (`21:15`), chỉ `hpc-head` có Public IP còn `hpc-w1`, `hpc-w2`, `hpc-w3` không có Public IP (`-`). Vì VPC dùng Public Subnet và không triển khai NAT Gateway (để tiết kiệm chi phí Learner Lab), các worker không có Public IP sẽ không truy cập được Internet để chạy `apt-get` và `pip3` trong `setup-node.sh`.
-   - Sau đó các worker đã được khởi chạy lại với Public IP (thể hiện qua các Instance ID mới ở ảnh chụp lúc `23:06`), nhờ đó cài đặt thành công OpenMPI/`mpi4py` trên toàn cụm.
-   - **Lưu ý vận hành:** Sau mỗi lần Stop/Start EC2, Public IP có thể thay đổi nhưng Private IP (`10.0.1.110`, `10.0.9.52`, `10.0.6.19`, `10.0.5.128`) trong VPC được giữ cố định, nên `/shared/hostfile` dùng Private IP sẽ không bị hỏng giữa các phiên.
-3. **Các điểm cần hoàn thiện ở Tuần 3:**
-   - **Bảo mật (`hpc-node-sg`):** Cần kiểm tra lại Inbound rule của `sg-095f924e49449806a` để chắc chắn rule `All traffic` chỉ áp dụng cho source là chính `hpc-node-sg` (Self-referencing), không mở rộng ra `0.0.0.0/0`; đồng thời giữ rule SSH (`TCP 22`) giới hạn phạm vi hợp lý.
-   - **Kiểm tra `LabInstanceProfile`:** Xác nhận và chụp minh chứng `LabInstanceProfile` đã gắn trên cả 4 EC2 trước khi đẩy metric/log lên CloudWatch và đồng bộ kết quả lên S3.
-   - **Mở rộng bài toán & tối ưu phép đo Benchmark:** Bổ sung phép đo `--map-by ppr:1:node` (1 tiến trình/node) để đối chứng ảnh hưởng Hyper-Threading trên `c5.large`; tăng kích thước ma trận trong `matmul_mpi.py` (ví dụ `2048x2048` và `4096x4096`), thiết lập `OMP_NUM_THREADS=1` / `OPENBLAS_NUM_THREADS=1` để tránh BLAS đa luồng làm sai lệch phép đo MPI; và bổ sung thêm 1 bài toán **simulation** (hoặc chương trình C) để phục vụ đo Speedup/Efficiency và vẽ biểu đồ hoàn chỉnh ở Tuần 3–4.
-
 ---
 
 ## 4. Chi tiết triển khai & Kết quả kiểm thử thành phần (Ngày 17/12/2026)
