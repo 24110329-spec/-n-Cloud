@@ -39,7 +39,7 @@
 | **3a. Script cài tự động OpenMPI, `mpi4py` & mount EFS** | **Hoàn thành** | Đã viết [`scripts/setup-node.sh`](scripts/setup-node.sh) cài đặt `build-essential`, `openmpi-bin` (`4.1.6`), `libopenmpi-dev`, `nfs-common`, `mpi4py` (`4.1.2`), `numpy`, mount EFS qua NFSv4.1 và cấu hình `/etc/fstab`. | Đường dẫn mount sử dụng là `/shared` (thống nhất với Tuần 1) thay vì `/mnt/efs` như văn bản kế hoạch gốc. |
 | **3b. Cấu hình SSH không mật khẩu & `hostfile`** | **Hoàn thành một phần** | Đã cấu hình SSH không mật khẩu giữa `hpc-head` (`10.0.1.110`) và các worker (`10.0.5.128`, `10.0.6.19`, `10.0.9.52`) và tạo `/shared/hostfile` (4 node × 2 slots = 8 slots). | Việc tạo/phân phối SSH key và sinh `hostfile` hiện làm thủ công trên terminal, **chưa tự động hóa** trong script/user-data (sẽ gộp vào phần Automation/IaC ở Tuần 3). |
 | **4a. Kiểm thử thành phần (`df -h`, SSH, `mpirun hostname`)** | **Hoàn thành** | Kiểm chứng `df -h /shared`, ghi file `/shared/check_w3.txt` từ `hpc-head` và đọc lại từ `10.0.5.128` qua SSH; chạy `mpirun --hostfile /shared/hostfile -np 8 hostname` trả về đủ 8 tiến trình trên cả 4 node. | Xuất hiện cảnh báo nhỏ `plm:rsh: Warning: setpgid(...) failed in parent with errno=Permission denied(13)` khi chạy trong phiên EC2 Instance Connect, không ảnh hưởng kết quả thực thi nhưng nên kiểm tra thêm khi tự động hóa ở Tuần 3. |
-| **4b. Chạy thử bài toán song song ($\pi$, nhân ma trận)** | **Hoàn thành bước đầu** | Đã viết [`mpi/pi_mpi.py`](mpi/pi_mpi.py) và [`mpi/matmul_mpi.py`](mpi/matmul_mpi.py) và chạy thành công với `-np 8` trên 4 node (`pi`: `5.326153s`; `matmul 1024x1024`: `0.103603s`). | **Chưa đo benchmark đa cấu hình** (`p = 1, 2, 4, 6, 8`), chưa lặp nhiều lần lấy trung bình để tính Speedup/Efficiency và vẽ đồ thị; chưa có bài toán **simulation** thứ 3 hoặc đối chứng bằng C; kích thước `matmul` `1024x1024` còn quá nhỏ (`0.10s`) và chưa khóa `OMP_NUM_THREADS=1` để đo tách biệt chi phí MPI. (Chuyển sang Tuần 3–4). |
+| **4b. Chạy thử & đo benchmark sơ bộ ($\pi$, nhân ma trận)** | **Hoàn thành** | Đã viết [`mpi/pi_mpi.py`](mpi/pi_mpi.py) và [`mpi/matmul_mpi.py`](mpi/matmul_mpi.py), chạy kiểm thử đơn lẻ (`-np 8`) và đo lặp 3 lần cho cả `p = 1, 2, 4, 8` lưu tại [`evidence/week2/benchmark_tuan2.log`](evidence/week2/benchmark_tuan2.log). | Chưa đo kịch bản `--map-by ppr:1:node` (1 rank/node tách Hyper-Threading), chưa tăng kích thước `matmul` (`2048x2048`/`4096x4096`) với `OMP_NUM_THREADS=1`, chưa vẽ đồ thị và chưa có bài toán **simulation** thứ 3 (chuyển sang Tuần 3–4). |
 | **5. Stop EC2 sau buổi thử nghiệm** | **Hoàn thành** | Toàn bộ 4 instance (`hpc-head`, `hpc-w1`, `hpc-w2`, `hpc-w3`) đã được chuyển sang trạng thái **Stopping** lúc `23:06` ngày `17/12/2026`. | Duy trì kỷ luật Stop ngay sau mỗi phiên đo ở Tuần 3 và Tuần 4. |
 
 ### 3.2. Phân tích chi tiết các điểm nổi bật và vướng mắc đã xử lý
@@ -54,7 +54,7 @@
 3. **Các điểm cần hoàn thiện ở Tuần 3:**
    - **Bảo mật (`hpc-node-sg`):** Cần kiểm tra lại Inbound rule của `sg-095f924e49449806a` để chắc chắn rule `All traffic` chỉ áp dụng cho source là chính `hpc-node-sg` (Self-referencing), không mở rộng ra `0.0.0.0/0`; đồng thời giữ rule SSH (`TCP 22`) giới hạn phạm vi hợp lý.
    - **Kiểm tra `LabInstanceProfile`:** Xác nhận và chụp minh chứng `LabInstanceProfile` đã gắn trên cả 4 EC2 trước khi đẩy metric/log lên CloudWatch và đồng bộ kết quả lên S3.
-   - **Mở rộng bài toán & chuẩn bị Benchmark:** Tăng kích thước ma trận trong `matmul_mpi.py` (ví dụ `2048x2048` và `4096x4096`), thiết lập `OMP_NUM_THREADS=1` / `OPENBLAS_NUM_THREADS=1` để tránh BLAS đa luồng làm sai lệch phép đo MPI, và bổ sung thêm 1 bài toán **simulation** (hoặc chương trình C) để phục vụ đo Speedup/Efficiency ở Tuần 4.
+   - **Mở rộng bài toán & tối ưu phép đo Benchmark:** Bổ sung phép đo `--map-by ppr:1:node` (1 tiến trình/node) để đối chứng ảnh hưởng Hyper-Threading trên `c5.large`; tăng kích thước ma trận trong `matmul_mpi.py` (ví dụ `2048x2048` và `4096x4096`), thiết lập `OMP_NUM_THREADS=1` / `OPENBLAS_NUM_THREADS=1` để tránh BLAS đa luồng làm sai lệch phép đo MPI; và bổ sung thêm 1 bài toán **simulation** (hoặc chương trình C) để phục vụ đo Speedup/Efficiency và vẽ biểu đồ hoàn chỉnh ở Tuần 3–4.
 
 ---
 
@@ -94,6 +94,32 @@
 | **3. Hostfile & `mpirun` qua 4 node** | `cat /shared/hostfile`<br>`mpirun --hostfile /shared/hostfile -np 8 hostname` | Trả về đúng 8 hostname từ 4 node:<br>`ip-10-0-1-110` (×2), `ip-10-0-6-19` (×2), `ip-10-0-9-52` (×2), `ip-10-0-5-128` (×2). | Đạt |
 | **4. Chạy thử tính $\pi$ (`-np 8`)** | `mpirun --hostfile /shared/hostfile -np 8 python3 ~/repo/mpi/pi_mpi.py` | `p=8, N=200000000, pi=3.141592653590, time=5.326153s` | Đạt |
 | **5. Chạy thử nhân ma trận (`-np 8`)** | `mpirun --hostfile /shared/hostfile -np 8 python3 ~/repo/mpi/matmul_mpi.py` | `p=8, N=1024x1024, checksum=262.655675, time=0.103603s` | Đạt |
+
+### 4.4. Kết quả đo benchmark sơ bộ Tuần 2 (`p = 1, 2, 4, 8`, lặp 3 lần)
+
+Log gốc lưu tại: [`evidence/week2/benchmark_tuan2.log`](evidence/week2/benchmark_tuan2.log).
+
+1. **Bài toán tính $\pi$ (`pi_mpi.py`, `N = 200,000,000`):**
+
+| Số tiến trình ($p$) | Thời gian 3 lần (s) | Trung bình $T_p$ (s) | Speedup ($S_p = T_1/T_p$) | Efficiency ($E_p$) |
+| :-: | :--- | :-: | :-: | :-: |
+| `1` | `18.058668`, `18.056500`, `18.049164` | `18.054777` | `1.000x` | `100.0%` |
+| `2` | `21.238500`, `21.242915`, `21.120198` | `21.200538` | `0.852x` | `42.6%` |
+| `4` | `10.630001`, `10.630675`, `10.631433` | `10.630703` | `1.698x` | `42.5%` |
+| `8` | `5.320720`, `5.320151`, `5.315725` | `5.318865` | `3.394x` | `42.4%` |
+
+2. **Bài toán nhân ma trận (`matmul_mpi.py`, `N = 1024x1024`):**
+
+| Số tiến trình ($p$) | Thời gian 3 lần (s) | Trung bình $T_p$ (s) | Speedup ($S_p = T_1/T_p$) | Efficiency ($E_p$) |
+| :-: | :--- | :-: | :-: | :-: |
+| `1` | `0.041427`, `0.041884`, `0.042087` | `0.041799` | `1.000x` | `100.0%` |
+| `2` | `0.053886`, `0.058439`, `0.052987` | `0.055104` | `0.759x` | `37.9%` |
+| `4` | `0.087649`, `0.090322`, `0.087969` | `0.088647` | `0.472x` | `11.8%` |
+| `8` | `0.096321`, `0.098342`, `0.100670` | `0.098444` | `0.425x` | `5.3%` |
+
+3. **Nhận xét kỹ thuật từ số liệu đo Tuần 2:**
+   - **Ảnh hưởng Hyper-Threading trên `c5.large` (`pi_mpi.py`):** Mỗi `c5.large` có 2 vCPU nhưng dùng chung **1 nhân vật lý**. Vì `/shared/hostfile` khai báo `slots=2`, khi chạy `p=2` cả 2 tiến trình đều nằm trên `hpc-head` và tranh chấp 1 nhân vật lý nên chậm hơn `p=1` (`0.852x`). Tuy nhiên khi mở rộng đa node từ `p=2` (1 core vật lý) lên `p=4` (2 core vật lý) và `p=8` (4 core vật lý), thời gian giảm gần như tuyến tính (`21.20s → 10.63s → 5.32s`, tức `~1.99x` mỗi lần gấp đôi số node).
+   - **Nghẽn giao tiếp với kích thước nhỏ (`matmul_mpi.py`):** Với `N=1024x1024`, thời gian tính toán trên 1 node chỉ ~`0.042s` nhưng chi phí truyền `Bcast`/`Scatterv`/`Gatherv` qua mạng VPC và đồng bộ lại lớn hơn thời gian tính, khiến Speedup giảm khi tăng `p`. Cần nâng `N=2048`/`4096` và đặt `OMP_NUM_THREADS=1` ở Tuần 3–4.
 
 ---
 
